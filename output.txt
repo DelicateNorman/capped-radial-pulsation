@@ -1,0 +1,9 @@
+Strict finite-cap reversal passed at inertia 168379/168400
+7 altered examples rejected
+Half-inertia comparison passed between 1.64093372632 and 1.64093372634
+Half-inertia Galerkin 1.64093373 1.17113934 2.107214 9.3610815
+Saturated b 0.125 frequency squared 1.694097 scaled residual 8.625
+Saturated b 0.0625 frequency squared 1.651362 scaled residual 9.094
+Saturated b 0.03125 frequency squared 1.642943 scaled residual 9.243
+Saturated b 0.015625 frequency squared 1.641327 scaled residual 9.304
+Independent check of the finite comparison passed

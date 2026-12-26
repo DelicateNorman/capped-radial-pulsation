@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={How slowly can a Newtonian star pulsate?},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}ASTEROSEISMOLOGY \quad / \quad RADIAL OSCILLATIONS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\sffamily\color{green}RESEARCH NOTE \quad / \quad DENSITY PROFILES AND INERTIA}\par
+{\Huge\bfseries\color{ink} How slowly can a Newtonian star pulsate?\par}
+{\large Xinglang Zhang and Zhiqing Cui}\par
+
+\subt{An extremal question at fixed mass, radius and moment of inertia}
+Consider linear adiabatic radial oscillations with $\Gamma_1=\Gamma=5/3$ in hydrostatic equilibrium. Use units $G=M=R=1$ and measure density $\rho$ in units of the mean density. Require
+\[
+ 0<\operatorname*{ess\,inf}\rho\le\rho\le C,\qquad
+ \rho\ \text{nonincreasing},\quad
+ m(r)=3\int_0^r\rho(t)t^2\dd t,\quad m(1)=1.
+\]
+Fix $p=5\int_0^1 \rho r^4\dd r\in(0,1)$, the axial moment of inertia divided by its homogeneous value. Take $C>p^{-3/2}$. With $P(r)=\int_r^1 \rho(t)m(t)t^{-2}\dd t$, the squared fundamental frequency is
+\[
+ \lambda(\rho)=\inf_{f\ne0}
+ \frac{\int_0^1 [\Gamma P r^4 f'^2+\rho m r f^2]\dd r}
+      {\int_0^1 \rho r^4 f^2\dd r}.
+\]
+Here $rf$ is radial displacement. Use locally absolutely continuous real $f$ on $(0,1)$ of finite numerator and denominator. Write $L_C(p)=\inf_\rho\lambda(\rho)$.
+
+\subt{Open question}
+Put $\mu=1-p$. The candidate is a mixture of a uniform unit ball and a smaller uniform ball of radius $b$, with respective masses $1-w$ and $w$:
+\[
+ \rho_b(r)=1-w+w b^{-3}\mathbf1_{\{r<b\}},\qquad
+ w=\frac{\mu}{1-b^2},\qquad 1-w+wb^{-3}=C .
+\]
+There is a unique $b\in(0,\sqrt p)$ because $(b^{-3}-1)/(1-b^2)$ decreases from infinity to its endpoint value there.
+
+\textbf{For each fixed $p\in(0,1)$, does $\rho_b$ uniquely minimize $\lambda$ up to equality almost everywhere for every sufficiently large finite $C$?}
+
+We derive a sharp expansion through two correction terms. The candidate attains both. We also show it fails for every fixed $C>1$ if $p$ is sufficiently close to one. Thus the order of quantifiers matters.
+\page{1 \quad A singular limit and two corrections}
+Define $m_0(r)=\mu+p r^3$ and $P_0(r)=\int_r^1 m_0(s)s^{-2}\dd s$. Write $\lambda_0$ for the first eigenvalue of the same variational problem with density weight one, pressure $P_0$ and gravitational field specified by $m_0$. This describes a point mass $\mu$ plus a uniform envelope of mass $p$ whose density cancels in the quotient. It is a comparison problem, outside the bounded-density class.
+
+Let $u$ be the positive first eigenfunction with $\int_0^1 r^4u^2\dd r=1$. Set
+\[
+ \beta=\sqrt{1+1/\Gamma}-1,\qquad \kappa=2+2\beta,\qquad
+ k=\lim_{r\downarrow0}r^{-\beta}u(r).
+\]
+Thus $0<\beta<1/2$ and $k>0$. For any test function $f$ put
+\[
+ F_f(r)=f(r)^2+\frac{\Gamma}{r^3}\int_0^r s^4 f'(s)^2\dd s,\qquad
+ J_f(t)=\int_0^1 x(1-x^3)F_f(tx)\dd x .
+\]
+We obtain the following result for review. For fixed $p$, put $a=(\mu/C)^{1/3}$. Then
+\[
+ \boxed{\ L_C(p)=\lambda_0+\mu J_u(1)a^2+
+                   \Gamma\mu\,\kappa k^2 a^\kappa+o(a^\kappa).\ }
+\]
+The same expansion holds for $\lambda(\rho_b)$. The first correction comes from the inertia of the dense core. The next measures the cost of suppressing displacement where almost all its mass lies. At $p=1/2$ a separate certificate gives $1.64093372632<\lambda_0<1.64093372634$.
+
+\subt{Scope and a reference value}
+The conventional radial equation [1] gives the quotient on page 1 by integration by parts using $P'=-\rho m/r^2$ and $3\Gamma-4=1$. The model permits density jumps, with displacement continuous and the natural pressure flux matched. The adiabatic index specifies the perturbation response. We do not fix a barotropic equilibrium law, impose stability to nonradial perturbations or require a relativistic equation of state. All limits concern this Newtonian model.
+
+For a uniform sphere of mass one and radius $\sqrt p$, the squared frequency would be $p^{-3/2}$. In contrast the constant trial function gives
+$\lambda_0\le p+5\mu/2=1+3\mu/2<p^{-3/2}$. A moment-based replacement by a homogeneous sphere therefore need not give a lower bound for stars of unit radius.
+\page{2 \quad Auxiliary eigenfunctions}
+Write $D(f)=\int_0^1 r^4 f^2\dd r$. For an enclosed mass function $m$ define
+\[
+ P_m(r)=\int_r^1\frac{m(t)}{t^2}\dd t,\qquad
+ E_m(f)=\int_0^1[\Gamma P_m r^4 f'^2+m r f^2]\dd r=\int_0^1 rm F_f\dd r ,
+\]
+the last identity by interchanging positive integrals. Denote the infimum of $E_m/D$ by $\Lambda(m)$ and abbreviate $E_{m_0}$ by $E_0$. Thus $\Lambda(m_0)=\lambda_0$.
+
+\subt{Ground states and compactness}
+For each fixed admissible star, both its original quotient and its auxiliary quotient have positive first eigenfunctions. The same is true of the point-mass comparison. Here are details including the endpoints. In each case $m/r^3\ge1$ is nonincreasing and pressure is bounded below by a positive multiple of $1-r$ (constants may depend on the star). The form norm controls $D$ and $\int r^4(1-r)f'^2$. The value at $1/2$ is bounded by an interior Sobolev estimate. Cauchy--Schwarz then bounds $|f|$ on a form-bounded set by
+\[
+ K(1+r^{-3/2}+\sqrt{|\log(1-r)|}).
+\]
+The weighted square tails are uniformly integrable. Interior compactness gives compact embedding in the denominator norm, and weak lower semicontinuity gives a minimizer. Equivalently, these finite-energy spaces are Hilbert spaces: Cauchy sequences converge on compact interior intervals, with the weighted function and derivative limits thereby identified.
+
+Taking absolute values gives a nonnegative minimizer. For weight $\sigma=\rho$ or $1$, with corresponding pressure $\mathcal P$, its flux satisfies
+\[
+ L=\Gamma r^4\mathcal P f',\qquad L'=\sigma r(m-\lambda r^3) f .
+\]
+Both $f$ and $L$ are continuous in the interior, and the system gives strict positivity by uniqueness at any interior zero of a nonnegative solution. This also implies simplicity, since any two independent minimizers would have a minimizing linear combination vanishing at an interior point. The flux has finite endpoint limits by the finite potential integral and Cauchy--Schwarz. They vanish since $\int (r^4\mathcal P)^{-1}\dd r$ diverges at either end. Thus $L\ge0$ by the single sign change of $L'$, and $f$ is nondecreasing.
+
+For $m_0$ the origin is a regular singular point with exponents $\beta,-2-\beta$ from $\Gamma\beta(\beta+2)=1$. Only the first solution has finite energy, so $u(r)=kr^\beta(1+O(r))$ with the corresponding differentiated expansion. At the surface the repeated exponent zero admits one regular solution and excludes the logarithmic solution by energy.
+\page{3 \quad Comparison by mixtures of balls}
+Use a probability measure $\nu$ on $(0,1]$ such that
+\[
+ \rho(r)=\int_{(r,1]}t^{-3}\dd\nu(t),\qquad
+ m(r)=\int\min(1,r^3/t^3)\dd\nu(t).
+\]
+Indeed use $t^3$ times the negative Stieltjes derivative of the density extended by zero above one. Normalization and the constraints give
+\[
+ \int\dd\nu=1,\qquad \int t^2\dd\nu=p,\qquad\int t^{-3}\dd\nu\le C .
+\]
+
+\subt{Two successive reductions}
+Let $f$ be the actual positive eigenfunction, normalized by $\int\rho r^4 f^2=p$. Its numerator is $\int \rho r m F_f$. For $f_t(x)=f(tx)$ we have $F_{f_t}(x)=F_f(tx)$. Changing variables inside each uniform ball and using $m(tx)\ge t^3 m(x)$ gives
+\[
+ \lambda(\rho)=\int\frac{t^2}{p}\int_0^1
+ x\frac{m(tx)}{t^3}F_{f_t}(x)\dd x\,\dd\nu(t)
+ \ \ge\int\frac{t^2}{p}E_m(f_t)\dd\nu(t)\ge E_m(g)\ge\Lambda(m),
+\]
+where
+\[
+ g(x)=\left(\int f(tx)^2\,\frac{t^2}{p}\dd\nu(t)\right)^{1/2},
+ \qquad D(g)=1,\qquad 0\le g(x)\le f(x).
+\]
+The middle inequality follows by the derivative bound for a Hilbert-space norm. The averaged derivative is locally square integrable by the first inequality, so this applies on every compact interior interval. The pointwise bound uses monotonicity of $f$.
+
+\subt{The mass difference as a dilation}
+For finite $E_0(v)$,
+\begin{equation}
+ E_m(v)-E_0(v)=\int t^2[J_v(1)-J_v(t)]\dd\nu(t).
+ \tag{1}
+\end{equation}
+Indeed $m(r)=1-\int(1-r^3/t^3)_+\dd\nu(t)$ and $m_0(r)=1-p(1-r^3)$. A change of variable in the subtracted term gives (1). We shall use (1) first for an auxiliary ground state and later for a function restricted away from zero. The averaging comparison used no assumption on the number of layers.
+\page{4 \quad A monotone average and a spectral gap}
+Let $v$ denote the positive ground state of $E_m/D$, with $D(v)=1$, for an admissible mass function or $m_0$. Put $q(r)=rv'(r)/v(r)$. The flux formula and monotonicity of $m,v$ give
+\[
+ 0\le \Gamma r^4P_m v'\le\int_0^r s m(s)v(s)\dd s\le r^2 m(r)v(r)/2.
+\]
+As $P_m\ge m(r)(1/r-1)$,
+\[
+ 0\le q(r)\le\frac{1}{2\Gamma(1-r)}.
+\]
+In particular $v$ is bounded near zero by monotonicity and $|v'|=O(r^{-1})$ there. Thus $E_0(v)<\infty$.
+
+\subt{Differentiating the dilation}
+Although $F_v$ contains a derivative integral, its weighted average is monotone. For $0<t<1$, differentiation and Fubini with $r=tx$ give
+\[
+ t J_v'(t)=\int_0^1 x v(r)^2 q(r)
+ \left[2(1-x^3)+\Gamma q(r)
+        \left(-2+\tfrac92 x-\tfrac52 x^3\right)\right]\dd x.
+\]
+Indeed $r F_v'=2rvv'+\Gamma r^2 v'^2-3(F_v-v^2)$ and
+$\int_x^1 y^{-2}(1-y^3)\dd y=x^{-1}-3/2+x^2/2$.
+If the polynomial multiplying $\Gamma q$ is negative, use $\Gamma q(r)\le1/[2(1-x)]$. The resulting lower bound for the bracket is
+\[
+ \frac{2+(5/2)x+(5/2)x^2-4x^3}{2}>0 .
+\]
+Otherwise positivity is immediate. Thus $J_v$ increases weakly up to one, by continuity there from the integral representation. For $u$ the flux is strictly positive in the interior, so $J_u$ increases strictly. Moreover $J_u'(1)>0$ by the regular surface behavior and $J_u(t)=O(t^{2\beta})$ at zero.
+
+\subt{The uncapped inequality}
+Using (1),
+\[
+ \lambda(\rho)\ge\Lambda(m)\ge
+ \lambda_0+\int t^2[J_v(1)-J_v(t)]\dd\nu(t)\ge\lambda_0 .
+\]
+The bound is strict for every admissible profile with $p<1$ since its field is nonconstant in $m/r^3$ and $\nu$ charges $(0,1)$. By compactness and simplicity there is a positive spectral gap above $u$. Consequently for $h\ge0$, $D(h)=1$,
+\[
+ E_0(h-u)\le K[E_0(h)-\lambda_0] . \tag{2}
+\]
+To see this, minimize on the $D$-orthogonal complement and decompose $h$ there and along $u$. The coefficient along $u$ lies in $[0,1]$.
+\page{5 \quad The saturated profile gives the upper bound}
+Fix $p$ for the rest of the expansion. We use $a=(\mu/C)^{1/3}\to0$ and the candidate radius $b$ from page 1. Its parameters satisfy
+\[
+ b=a(1+O(a^2)),\qquad w-\mu=\mu a^2+O(a^4).
+\]
+Indeed $C b^3=w+(1-w)b^3$ and $w=\mu/(1-b^2)$. On $r\ge b$ the enclosed mass is $m_0(r)+(w-\mu)(1-r^3)$, and the density is constant there.
+
+\subt{The cost of an inner zero}
+For $s<1/2$ define
+\[
+ I(s)=\int_s^{1/2}\frac{\dd r}{r^4P_0(r)u(r)^2}
+   \sim\frac{s^{-\kappa}}{\mu\kappa k^2}.
+\]
+This follows from $P_0(r)\sim\mu/r$ and Section 2. Set $h=u\chi$, where $\chi=0$ up to $b$, $\chi=1$ from $1/2$ on, and between them
+\[
+ \chi(r)=\frac{1}{I(b)}\int_b^r \frac{\dd t}{t^4P_0(t)u(t)^2}.
+\]
+For any $H$ in the comparison form domain we use the identity
+\[
+ E_0(H)-\lambda_0 D(H)=
+ \Gamma\int_0^1 r^4P_0 u^2 [(H/u)']^2\dd r . \tag{3}
+\]
+It follows by expanding the square and integrating the equation for $u$. At zero $r^4P_0(u'/u)H^2=O(r^2 H^2)=o(1)$ by Cauchy--Schwarz applied from $r$ to a small fixed radius, using $\int_0^\epsilon t^3 H'^2\to0$ as $\epsilon\to0$. At one the logarithmic growth bound in Section 2 suffices.
+
+\subt{Apply the trial function}
+Here $D(h)\to1$ by dominated convergence and (3) gives excess energy $\Gamma/I(b)$. Normalize $H=h/\sqrt{D(h)}$. From (2), $E_0(H-u)=O(a^\kappa)$. Each $J_f(1)$ is a nonnegative quadratic form bounded by $E_0(f)/\mu$, so $J_H(1)=J_u(1)+O(a^{\kappa/2})$.
+
+Since $H$ vanishes inside the core, the constant envelope density cancels in its true quotient. The trial therefore yields
+\begin{align*}
+ L_C(p)\le\lambda(\rho_b)
+ &\le\lambda_0+\frac{\Gamma}{D(h)I(b)}+(w-\mu)J_H(1)\\
+ &=\lambda_0+\mu J_u(1)a^2+\Gamma\mu\kappa k^2a^\kappa+o(a^\kappa).
+\end{align*}
+Here $2+\kappa/2>\kappa$ and $4>\kappa$.
+\page{6 \quad Where near-minimizers put their mass}
+Consider any sequence $C\to\infty$ of admissible profiles with $\lambda(\rho)$ no larger than the upper expansion of Section 5 plus $o(a^\kappa)$. Approximate minimizers suffice. Use $v$ for the auxiliary normalized eigenfunction, which depends on this sequence. Sections 4--5 give
+\[
+ E_0(v-u)=O(a^2),\qquad
+ 0\le\int t^2[J_v(1)-J_v(t)]\dd\nu(t)
+       \le \mu J_u(1) a^2+o(a^2).
+\]
+For every fixed $\epsilon>0$, $J_v(t)\to J_u(t)$ uniformly on $[\epsilon,1]$ since $t^2J_v(t)\le E_0(v)/\mu$ and the form is quadratic. Strict increase of $J_u$ implies every weak limit of $\nu$ on $[0,1]$ is carried by $\{0,1\}$. The second moment fixes the weights, so
+\[
+ \nu\ \Longrightarrow\ \mu\delta_0+p\delta_1 .
+\]
+In particular $m\to m_0$ uniformly away from zero by monotonicity and continuity of the limit.
+
+\subt{Concentration on the core scale}
+For fixed small $\epsilon\in(0,1)$ the preceding bound and monotonicity give
+\[
+ \limsup\int_{t\le\epsilon}(t/a)^2\dd\nu(t)
+ \le\frac{\mu J_u(1)}{J_u(1)-J_u(\epsilon)} .
+\]
+Also $\int (a/t)^3\dd\nu\le\mu$ by the cap. The nonnegative function
+\[
+ h(y)=y^2-\tfrac53+\tfrac23 y^{-3}
+\]
+vanishes only at $y=1$ and is bounded below away from this point. Therefore
+\[
+ \lim_{\epsilon\downarrow0}\limsup_{C\to\infty}
+ \int_{t\le\epsilon} h(t/a)\dd\nu(t)=0 .
+\]
+For any fixed $\delta\in(0,1)$, splitting first at $\epsilon$ and then letting $\epsilon\downarrow0$ proves
+\[
+ \nu\{(1-\delta)a\le t\le(1+\delta)a\}\to\mu .
+\]
+Thus $m(ax)\to\mu\min(1,x^3)$ for each fixed $x>0$, by the ball representation and the concentration at one of the remaining mass. In particular the scaled core carries mass in every fixed annulus strictly within $0<x<1$. We need this conclusion even if the infimum for finite $C$ is not attained.
+\page{7 \quad Suppression inside the core}
+Fix $0<\delta<1/4$ and put $s=(1-\delta)a$. Use the true normalized $f$ and the averaged $g$ from Section 3. The original potential energy equals $\int m f^2\dd m/(3r)$ and stays bounded. On $[s,(1-\delta/2)a]$, both $m(s)$ and the mass increment are bounded below for fixed $\delta$. Since $f$ increases,
+\[
+ g(s)\le f(s)=O_\delta(a^{1/2})=o_\delta(a^\beta).
+\]
+Extend $g|_{[s,1]}$ toward zero by $H(r)=g(s)u(r)/u(s)$ for $r<s$. This inner piece has $E_0$ integral $O_\delta(a^3)$ and $D$ integral $O_\delta(a^6)$. The removed $g$ has $D$ integral $O_\delta(a^6)$ by monotonicity. Thus $D(H)=1+O_\delta(a^6)$. Define
+\[
+ \mathcal E=E_0(H)-\lambda_0 D(H)
+ =\Gamma\int_s^1 r^4P_0 u^2 [(H/u)']^2\dd r .
+\]
+
+\subt{Strong convergence after extension}
+We claim $\mathcal E=o_\delta(1)$. Write $E_m^{[s,1]}$ for the integral on $[s,1]$ with local integrand $\Gamma r^4P_m H'^2+rmH^2$. On this interval $m(r)\ge m(s)$ is uniformly positive for fixed $\delta$, so $P_m\ge m(s)P_0$. Hence $H$ is bounded in the $E_0$ norm since $E_m^{[s,1]}(H)\le\lambda(\rho)$. Every weakly convergent subsequence has a nonnegative limit of $D$-norm one by compactness.
+
+For fixed $\epsilon>0$ the coefficients $m/m_0$ and $P_m/P_0$ converge uniformly to one on $[\epsilon,1)$, the latter by integration. Weak lower semicontinuity and then $\epsilon\downarrow0$ show that each limit has $E_0$ at most $\lambda_0$, hence is $u$. In addition
+\[
+ \limsup E_m^{[s,\epsilon]}(H)\le
+       \lambda_0-E_0^{[\epsilon,1]}(u).
+\]
+This bounds the inner $E_0$ contribution up to a fixed factor depending on $\delta$. Letting $\epsilon\downarrow0$ gives $\limsup E_0(H)\le\lambda_0$, proving the claim and strong convergence to $u$. From (2),
+\[
+ E_0(H-u)\le K\mathcal E+O_\delta(a^{12}).
+\]
+The constant $K$ is independent of $\delta$, as normalization alone accounts for the last term.
+\page{8 \quad Paying for both corrections}
+In $F_H$ replace the lower derivative-integration limit by $s$ and set the whole expression to zero for $r<s$. Call the result $F$, and write $J(t)=\int_0^1 x(1-x^3)F(tx)\dd x$. Then $E_m^{[s,1]}(H)=\int rm F$. The deleted contribution to $\int r F_H$ is $O_\delta(a^3)$ by the inner $E_0$ estimate in Section 7 and $m_0\ge\mu$. Cauchy--Schwarz gives
+\[
+ \int_0^1 r|F-F_u|\dd r\le K\sqrt{\mathcal E}+O_\delta(a^3).
+\]
+In particular $J(1)\to J_u(1)>0$. For $0<t<1/2$, using $0\le F\le F_H$, $F_H\le2F_u+2F_{H-u}$ and Section 7 gives
+\[
+ \int_0^t r F(r)\dd r\le K(t^\kappa+\mathcal E)+O_\delta(a^{12}). \tag{4}
+\]
+Throughout $K$ may depend on $p$, independently of $\delta$.
+
+\subt{The cap as a tangent bound}
+Define
+\[
+ T_a(t)=t^2-\tfrac53 a^2(1-t^2)+\tfrac23 a^5 t^{-3}
+       =a^2h(t/a)+\tfrac53a^2 t^2\ge0 ,
+\]
+with $h$ from Section 6. Since $\int(1-t^2)\dd\nu=\mu$ and $\int t^{-3}\dd\nu\le\mu/a^3$, the dilation identity yields
+\begin{align*}
+ \lambda(\rho)&\ge E_m^{[s,1]}(H)\\
+ &\ge\lambda_0+\mathcal E-O_\delta(a^3)+\mu a^2 J(1)
+          +\int R_a(t)\dd\nu(t),\\
+ R_a(t)&=J(1)T_a(t)-t^2 J(t).
+\end{align*}
+We need a bound on the last integral at order $a^\kappa$, finer than the concentration scale of Section 6.
+
+\subt{Two regions near the core}
+For $t\le s$, $J(t)=0$ and $R_a\ge0$. For $s<t<(1+\delta)a$, the kernel $1-r^3/t^3$ on $[s,t]$ is at most $K\delta$. Thus
+\[
+ R_a(t)\ge-K\delta(a^\kappa+\mathcal E)-O_\delta(a^{12})
+\]
+by (4). The constant multiplying $\delta$ is independent of the chosen core annulus.
+\page{9 \quad Outer estimates and the inner energy cost}
+For $(1+\delta)a\le t\le\epsilon$, $T_a(t)\ge c_\delta t^2$ for some $c_\delta>0$. By (4), $t^2J(t)\le K(t^\kappa+\mathcal E)+O_\delta(a^{12})$. Choose $\epsilon>0$ small enough depending on $\delta$ to absorb $K t^\kappa$ into $J(1)T_a$. This interval has $\nu$-mass $o_\delta(1)$ by Section 6 (use a smaller relative annulus). The integrated residual here is at least $-o_\delta(1)\mathcal E-O_\delta(a^{12})$.
+
+For $\epsilon\le t\le1$,
+\[
+ t^2[J(1)-J(t)]
+  =\int_0^1 r F(r)\big[t^2(1-r^3)-(1-r^3/t^3)_+\big]\dd r .
+\]
+The bracket is bounded by $K_\epsilon(1-t^2)$ in absolute value. Replacing $F$ by $F_u$ costs $o_{\delta,\epsilon}(1)(1-t^2)$ by Section 8. Since $J_u$ increases strictly and $J_u'(1)>0$, the resulting expression is at least $c_\epsilon(1-t^2)$. Hence $R_a(t)\ge0$ throughout this last region for all small $a$.
+
+\subt{The matching lower bound}
+Replacing $\mu a^2J(1)$ by $\mu a^2 J_u(1)$ costs at most $K a^2\sqrt{\mathcal E}+O_\delta(a^5)$. Use Young's inequality to absorb this in $\delta\mathcal E+O_\delta(a^4)$. Together the four regions give
+\[
+ \lambda(\rho)\ge\lambda_0+\mu a^2 J_u(1)
+ +(1-K\delta-o_\delta(1))\mathcal E
+ -K\delta a^\kappa-O_\delta(a^3).
+\]
+By Cauchy--Schwarz on $[s,1/2]$ and Sections 5 and 7,
+\[
+ \mathcal E\ge\frac{\Gamma}{I(s)}
+ \left[\frac{H(1/2)}{u(1/2)}-\frac{g(s)}{u(s)}\right]^2
+ =\Gamma\mu\kappa k^2(1-\delta)^\kappa a^\kappa(1+o_\delta(1)).
+\]
+The interior ratio tends to one by strong convergence and the inner ratio tends to zero because $\beta<1/2$. Take the lower limit after subtracting the first two terms and dividing by $a^\kappa$, first for fixed sufficiently small $\delta$, then send $\delta\downarrow0$. Since $\kappa<3$, this proves the expansion for $L_C(p)$ in Section 1. The trial bound proves the same expansion for the candidate.
+\page{10 \quad A different limit reverses the comparison}
+Fix any $C>1$ and now let $p\uparrow1$. Then $b\to0$,
+$w=(C-1)b^3/(1-b^3)$ and $\mu\sim(C-1)b^3$. The constant trial value $T$ for any star has the exact formula
+\[
+ T=\frac{5}{3p}\int_0^1\frac{m}r\dd m
+  =1+\frac{3\mu}{2p}+\frac{5}{6p}\int_0^1\frac{(m-r^3)^2}{r^2}\dd r .
+\]
+To verify it integrate by parts and use $\int_0^1 r(m-r^3)\dd r=3\mu/10$.
+
+For the candidate the last integral is at least $(C-1)^2b^5/5$ from $r\le b$. A competitor of the same mixture form with inner radius $1/2$ and inner mass parameter $4\mu/3$ instead has last integral $O_C(b^6)$. Its peak density tends to one and so meets the cap for all small $b$.
+
+\subt{How much does the true mode improve on the trial?}
+For the candidate put $\eta=1-w$, $V=m/r^3$, $W=\rho r^4$ and
+\[
+ A(r)=\int_0^r W(V-T)\dd s,\qquad
+ B=\int_0^1\frac{A^2}{\Gamma r^4 P}\dd r,\qquad
+ K=\frac{2C}{\Gamma\eta}\left(\frac1{18}+\frac73\right).
+\]
+Here $A(0)=A(1)=0$ and $A\ge0$ by monotonicity of $V$. For $f=c+g$ where $\int Wg=0$, write $X=\Gamma\int P r^4 g'^2$. Then
+\[
+ \int Wg^2\le KX,\qquad
+ \left|\int W(V-T)g\right|=\left|\int A g'\right|\le\sqrt{BX}.
+\]
+For the first bound subtract $g(1/2)$ instead of the mean to bound the variance from above and use $P\ge\eta(1-r^2)/2$. Cauchy--Schwarz gives the factor
+$\int_0^1 r^4|\int_{1/2}^r[t^4(1-t^2)]^{-1}\dd t|\dd r$.
+Below $1/2$ this is bounded by $\int_0^{1/2}4r/9\dd r=1/18$, and above by $\int_{1/2}^1 t^{-4}\dd t=7/3$ after reversing order. The integration by parts for the second bound uses the endpoint growth estimate of Section 2.
+
+Since $V\ge1$, the excess of the numerator above $T$ times the denominator is at least $[1-K(T-1)]X-2|c|\sqrt{BX}$. Completing the square and using $\int W f^2\ge c^2 p/5$ gives
+\[
+ \lambda(\rho_b)\ge T-\frac{5 B}{p[1-K(T-1)]}
+ \quad\text{when }K(T-1)<1. \tag{5}
+\]
+\page{11 \quad Strict failure at a finite cap}
+Inside the core $A=C(C-T)r^5/5$. On $b\le r\le1$,
+\[
+ A(r)\le A(b)+w(r^2-b^2)/2,\qquad
+ A(r)\le (T-\eta)(1-r).
+\]
+The first follows by integrating from $b$ and the second by integrating backwards from the surface. Thus $A(r)\le K_C b^3 r^2$ in the envelope and $T-\eta=O_C(b^3)$. Bounding $B$ separately on $[0,b]$, $[b,1/2]$ and $[1/2,1]$ using $P\ge\eta(1-r^2)/2$ gives $B=O_C(b^6)$. Consequently (5) differs from $T$ by at most $O_C(b^6)$. The fixed-radius competitor therefore strictly improves the squared frequency for every fixed $C>1$ and all $p$ sufficiently near one.
+
+\subt{A rational test}
+For $C=2$, $b=1/20$ we have $p=168379/168400$ and $A(b)\le w b^2/2$. In this case an explicit bound is
+\[
+ B\le\frac{2}{\Gamma\eta}
+ \left[\frac{C^2(C-T)^2b^7}{175(1-b^2)}+
+ \frac{w^2}{6}+\frac{w(T-\eta)}{2}\right].
+\]
+Indeed $A\le wr^2/2$ throughout the envelope. Below $1/2$ square this bound. Above $1/2$ multiply it by $(T-\eta)(1-r)$ and use $\int_{1/2}^1 r^{-2}\dd r=1$.
+
+The file \texttt{finite.py} computes the constant-trial integrals by exact rational arithmetic and verifies
+\[
+ \lambda(\rho_b)>1.00018723,\qquad
+ \lambda(\rho_{\rm competitor})<1.00018710 .
+\]
+Here the competitor is the $1/2$-radius mixture from Section 10. This is a counterexample to an assertion for all feasible pairs, leaving the question at fixed $p$ unresolved. Any proof of eventual optimality needs a threshold depending on $p$.
+
+\subt{Why the asymptotics do not prove exact optimality}
+The concentration in Section 6 allows arbitrarily fine splitting of the mass near the shrinking core radius. The energy comparison identifies the cost up to $o(a^\kappa)$ and loses the smaller differences between such profiles. To disprove the fixed-$p$ assertion one would need an unbounded sequence of caps at a single inertia, or another argument excluding eventual uniqueness.
+\page{12 \quad Two comparison models}
+In the special case $p=2/3$, $m_0=(1+2r^3)/3$ and $P_0=(1/r-r^2)/3$. This is the point core with twice its mass in a uniform envelope treated by Prasad [2]. Substitution gives
+\[
+ u(r)=\sqrt{5+2\beta}\,r^\beta,\qquad
+ \lambda_0=1+\Gamma\beta .
+\]
+The positive finite-energy solution is the first mode by orthogonality. In this case the functional in the first correction is explicit as well:
+\[
+ J_u(1)=(5+2\beta)\left(1+\frac{\Gamma\beta^2}{3+2\beta}\right)
+ \left(\frac1{2+2\beta}-\frac1{5+2\beta}\right).
+\]
+
+\subt{A second inertia}
+At $p=1/2$, Section 13 gives a certificate for $\lambda_0$. A separate numerical calculation uses powers $r^{\beta+i}$ in a Rayleigh--Ritz approximation. For exponents $x,y$ with $s=x+y$ the matrix elements of $D$, $E_0$ and $J_{(\cdot)}(1)$ are, respectively,
+\[
+ \frac1{s+5},\qquad
+ \left(1+\frac{\Gamma xy}{s+3}\right)\left(\frac{\mu}{s+2}+\frac p{s+5}\right),
+ \qquad
+ \left(1+\frac{\Gamma xy}{s+3}\right)\left(\frac1{s+2}-\frac1{s+5}\right).
+\]
+Using 24 powers gives $J_u(1)\simeq1.17113934$, $k\simeq2.107214$ and $\Gamma\mu\kappa k^2\simeq9.3610815$. These last three figures are numerical estimates.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{core.png}
+\end{center}
+{\small At fixed $p=1/2$, three saturated examples with progressively smaller dense cores. Dots mark the transition radii. The modes were computed with linear elements on both sides of each interface. The plotted examples do not establish finite-cap optimality.}
+\page{13 \quad A frequency certificate and sources}
+For $p=1/2$, after multiplication by four the reference equation is
+\[
+ \Gamma(r^3(2-r-r^3)f')'=[2r+(2-4\lambda)r^4]f .
+\]
+At the center use $f=r^\beta\sum_{j\ge0}u_j r^j$, $u_0=1$, setting coefficients at negative indices to zero. With $x=\beta+j$, $j\ge1$,
+\[
+ [2\Gamma x(x+2)-2]u_j
+ =\Gamma(x-1)(x+2)u_{j-1}
+  +[\Gamma(x-3)(x+2)+2-4\lambda]u_{j-3}.
+\]
+For $1<\lambda<2$ this gives $|u_j|\le1$ by induction. For $j<3$ only the first term contributes. Otherwise bound $|2-4\lambda|$ by 6 and compare coefficients.
+
+At the surface use $\sum v_j t^j$ with $t=1-r$ and $v_0=1$. Let $A_i,B_i$ be the coefficients in $t$ of $r^3(2-r-r^3)$ and $2r+(2-4\lambda)r^4$. Then
+\[
+ 4\Gamma j^2 v_j
+ =\sum_{i=0}^4 B_i v_{j-1-i}
+ -\Gamma j\sum_{i=2}^6 A_i(j+1-i)v_{j+1-i}.
+\]
+The checker verifies $\sum_{i=0}^4 |B_i|8^{-1-i}/(4\Gamma)+
+\sum_{i=2}^6|A_i|8^{1-i}/4<1$, giving $|v_j|\le8^j$.
+
+\subt{Joining the solutions}
+At $r=9/10$ use terms through indices 440 and 240, respectively, with a geometric tail and its derivative. On each segment the sum of absolute terms past the leading coefficient is below one, proving positivity. Scale the two functions to join continuously. At $\lambda=1.64093372632$ the left logarithmic derivative in $r$ exceeds the right one, and at $1.64093372634$ it is smaller. Integrating the two equations against the positive ground state gives the sign of $\lambda_0-\lambda$ from this derivative difference, proving the enclosure. The file \texttt{limit.py} uses outward ball arithmetic for these signs.
+
+\subt{Sources}
+[1] J. Sakstein, \href{https://arxiv.org/abs/1309.0495v3}{Stellar Oscillations in Modified Gravity}, Eq.~(49). We use the ordinary weak-field radial pulsation equation there without additional scalar forces.
+
+[2] C. Prasad, \href{https://doi.org/10.1093/mnras/108.5.414}{Radial Oscillations of a Particular Stellar Model}, MNRAS 108, 414--416 (1948). The point-core model at the special mass ratio is established background. The optimization over bounded density profiles at fixed inertia is our question.
+\end{document}
